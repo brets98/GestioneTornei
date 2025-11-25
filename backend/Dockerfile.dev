@@ -1,0 +1,20 @@
+# Use an explicit Node.js LTS image version (20-alpine)
+FROM node:20-alpine
+
+# Set the working directory inside the container
+WORKDIR /usr/src/app
+
+# Copy package.json and package-lock.json
+COPY package*.json ./
+
+# Install dependencies
+RUN npm install
+
+# Copy the rest of your application code
+COPY . .
+
+# Command to run the application using the dev script (ts-node + nodemon)
+CMD ["npm", "run", "dev"]
+
+# Expose the port
+EXPOSE 5000
